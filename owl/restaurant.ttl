@@ -42,7 +42,8 @@
 
 
 ###  http://example.org/kr25/restaurant#ingredientCategory
-:ingredientCategory rdf:type owl:ObjectProperty ;
+:ingredientCategory rdf:type owl:ObjectProperty ,
+                             owl:FunctionalProperty ;
                     rdfs:domain :Ingredient ;
                     rdfs:range :IngredientCategory .
 
@@ -160,18 +161,6 @@
 :Allergen rdf:type owl:Class .
 
 
-###  http://example.org/kr25/restaurant#DishContainingAllergens
-:DishContainingAllergens rdf:type owl:Class ;
-                        owl:equivalentClass [ owl:intersectionOf ( :Dish
-                                                                   [ rdf:type owl:Restriction ;
-                                                                     owl:onProperty :containsAllergen ;
-                                                                     owl:someValuesFrom :Allergen
-                                                                   ]
-                                                                 ) ;
-                                              rdf:type owl:Class
-                                            ] .
-
-
 ###  http://example.org/kr25/restaurant#AllergenicIngredient
 :AllergenicIngredient rdf:type owl:Class ;
                       owl:equivalentClass [ owl:intersectionOf ( :Ingredient
@@ -202,18 +191,6 @@
                                                              ]
                                                            )
                                              ] .
-
-
-###  http://example.org/kr25/restaurant#DishContainingAnimalProducts
-:DishContainingAnimalProducts rdf:type owl:Class ;
-                             owl:equivalentClass [ owl:intersectionOf ( :Dish
-                                                                        [ rdf:type owl:Restriction ;
-                                                                          owl:onProperty :hasIngredient ;
-                                                                          owl:someValuesFrom :AnimalDerivedIngredient
-                                                                        ]
-                                                                      ) ;
-                                                   rdf:type owl:Class
-                                                 ] .
 
 
 ###  http://example.org/kr25/restaurant#Buffet
@@ -255,6 +232,94 @@
 :Dish rdf:type owl:Class .
 
 
+###  http://example.org/kr25/restaurant#DishContainingAllergens
+:DishContainingAllergens rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :containsAllergen ;
+                                                                      owl:someValuesFrom :Allergen
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] .
+
+
+###  http://example.org/kr25/restaurant#DishContainingAnimalProducts
+:DishContainingAnimalProducts rdf:type owl:Class ;
+                              owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                                         [ rdf:type owl:Restriction ;
+                                                                           owl:onProperty :hasIngredient ;
+                                                                           owl:someValuesFrom :AnimalDerivedIngredient
+                                                                         ]
+                                                                       ) ;
+                                                    rdf:type owl:Class
+                                                  ] .
+
+
+###  http://example.org/kr25/restaurant#DishContainingFishOrShellfish
+:DishContainingFishOrShellfish rdf:type owl:Class ;
+                               owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :hasIngredient ;
+                                                                            owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                                 owl:unionOf ( :FishIngredient
+                                                                                                               :ShellfishIngredient
+                                                                                                             )
+                                                                                               ]
+                                                                          ]
+                                                                        ) ;
+                                                     rdf:type owl:Class
+                                                   ] .
+
+
+###  http://example.org/kr25/restaurant#DishContainingGluten
+:DishContainingGluten rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :containsAllergen ;
+                                                                   owl:hasValue :Gluten_Allergen
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] .
+
+
+###  http://example.org/kr25/restaurant#DishContainingMeat
+:DishContainingMeat rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :hasIngredient ;
+                                                                 owl:someValuesFrom :MeatIngredient
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] .
+
+
+###  http://example.org/kr25/restaurant#DishContainingMilkAllergen
+:DishContainingMilkAllergen rdf:type owl:Class ;
+                            owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                                       [ rdf:type owl:Restriction ;
+                                                                         owl:onProperty :containsAllergen ;
+                                                                         owl:hasValue :Milk_Allergen
+                                                                       ]
+                                                                     ) ;
+                                                  rdf:type owl:Class
+                                                ] .
+
+
+###  http://example.org/kr25/restaurant#DishContainingPeanuts
+:DishContainingPeanuts rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :containsAllergen ;
+                                                                    owl:hasValue :Peanuts_Allergen
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] .
+
+
 ###  http://example.org/kr25/restaurant#EggIngredient
 :EggIngredient rdf:type owl:Class ;
                owl:equivalentClass [ owl:intersectionOf ( :Ingredient
@@ -289,34 +354,6 @@
                                     ] .
 
 
-###  http://example.org/kr25/restaurant#DishContainingFishOrShellfish
-:DishContainingFishOrShellfish rdf:type owl:Class ;
-                     owl:equivalentClass [ owl:intersectionOf ( :Dish
-                                                                [ rdf:type owl:Restriction ;
-                                                                  owl:onProperty :hasIngredient ;
-                                                                  owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                       owl:unionOf ( :FishIngredient
-                                                                                                     :ShellfishIngredient
-                                                                                                   )
-                                                                                     ]
-                                                                ]
-                                                              ) ;
-                                           rdf:type owl:Class
-                                         ] .
-
-
-###  http://example.org/kr25/restaurant#DishContainingGluten
-:DishContainingGluten rdf:type owl:Class ;
-                      owl:equivalentClass [ owl:intersectionOf ( :Dish
-                                                                 [ rdf:type owl:Restriction ;
-                                                                   owl:onProperty :containsAllergen ;
-                                                                   owl:hasValue :Gluten_Allergen
-                                                                 ]
-                                                               ) ;
-                                            rdf:type owl:Class
-                                          ] .
-
-
 ###  http://example.org/kr25/restaurant#HalalSlaughterIngredient
 :HalalSlaughterIngredient rdf:type owl:Class ;
                           owl:equivalentClass [ owl:intersectionOf ( :Ingredient
@@ -333,12 +370,40 @@
 :HalalSuitableDish rdf:type owl:Class ;
                    owl:equivalentClass [ owl:intersectionOf ( :Dish
                                                               [ rdf:type owl:Restriction ;
-                                                                owl:onProperty :satisfiesDiet ;
-                                                                owl:hasValue :Halal
+                                                                owl:onProperty :hasIngredient ;
+                                                                owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                    owl:unionOf ( :HalalSlaughterIngredient
+                                                                                                  [ rdf:type owl:Class ;
+                                                                                                    owl:complementOf :MeatIngredient
+                                                                                                  ]
+                                                                                                )
+                                                                                  ]
+                                                              ]
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasIngredient ;
+                                                                owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                    owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                                       owl:onProperty :ingredientCategory ;
+                                                                                                       owl:hasValue :Alcohol_Category
+                                                                                                     ]
+                                                                                  ]
+                                                              ]
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasIngredient ;
+                                                                owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                    owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                                       owl:onProperty :ingredientCategory ;
+                                                                                                       owl:hasValue :Pork_Category
+                                                                                                     ]
+                                                                                  ]
                                                               ]
                                                             ) ;
                                          rdf:type owl:Class
-                                       ] .
+                                       ] ;
+                   rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty :satisfiesDiet ;
+                                     owl:hasValue :Halal
+                                   ] .
 
 
 ###  http://example.org/kr25/restaurant#HighProteinDish
@@ -378,6 +443,57 @@
                                                ] .
 
 
+###  http://example.org/kr25/restaurant#KosherSuitableDish
+:KosherSuitableDish rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                               [ rdf:type owl:Class ;
+                                                                 owl:complementOf [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                                           owl:onProperty :hasIngredient ;
+                                                                                                           owl:someValuesFrom :DairyIngredient
+                                                                                                         ]
+                                                                                                         [ rdf:type owl:Restriction ;
+                                                                                                           owl:onProperty :hasIngredient ;
+                                                                                                           owl:someValuesFrom :MeatIngredient
+                                                                                                         ]
+                                                                                                       ) ;
+                                                                                    rdf:type owl:Class
+                                                                                  ]
+                                                               ]
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :hasIngredient ;
+                                                                 owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                     owl:unionOf ( :KosherSlaughterIngredient
+                                                                                                   [ rdf:type owl:Class ;
+                                                                                                     owl:complementOf :MeatIngredient
+                                                                                                   ]
+                                                                                                 )
+                                                                                   ]
+                                                               ]
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :hasIngredient ;
+                                                                 owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                     owl:complementOf :ShellfishIngredient
+                                                                                   ]
+                                                               ]
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :hasIngredient ;
+                                                                 owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                     owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                                        owl:onProperty :ingredientCategory ;
+                                                                                                        owl:hasValue :Pork_Category
+                                                                                                      ]
+                                                                                   ]
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] ;
+                    rdfs:subClassOf :Dish ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty :satisfiesDiet ;
+                                      owl:hasValue :Kosher
+                                    ] .
+
+
 ###  http://example.org/kr25/restaurant#LowCarbDish
 :LowCarbDish rdf:type owl:Class ;
              owl:equivalentClass [ owl:intersectionOf ( :Dish
@@ -393,18 +509,6 @@
                                                       ) ;
                                    rdf:type owl:Class
                                  ] .
-
-
-###  http://example.org/kr25/restaurant#DishContainingMeat
-:DishContainingMeat rdf:type owl:Class ;
-                    owl:equivalentClass [ owl:intersectionOf ( :Dish
-                                                               [ rdf:type owl:Restriction ;
-                                                                 owl:onProperty :hasIngredient ;
-                                                                 owl:someValuesFrom :MeatIngredient
-                                                               ]
-                                                             ) ;
-                                          rdf:type owl:Class
-                                        ] .
 
 
 ###  http://example.org/kr25/restaurant#MeatIngredient
@@ -426,18 +530,6 @@
                 owl:disjointWith :PlantIngredient .
 
 
-###  http://example.org/kr25/restaurant#DishContainingMilkAllergen
-:DishContainingMilkAllergen rdf:type owl:Class ;
-                            owl:equivalentClass [ owl:intersectionOf ( :Dish
-                                                                       [ rdf:type owl:Restriction ;
-                                                                         owl:onProperty :containsAllergen ;
-                                                                         owl:hasValue :Milk_Allergen
-                                                                       ]
-                                                                     ) ;
-                                                  rdf:type owl:Class
-                                                ] .
-
-
 ###  http://example.org/kr25/restaurant#OnlyPlantIngredientsDish
 :OnlyPlantIngredientsDish rdf:type owl:Class ;
                           owl:equivalentClass [ owl:intersectionOf ( :Dish
@@ -450,16 +542,23 @@
                                               ] .
 
 
-###  http://example.org/kr25/restaurant#DishContainingPeanuts
-:DishContainingPeanuts rdf:type owl:Class ;
-                      owl:equivalentClass [ owl:intersectionOf ( :Dish
-                                                                 [ rdf:type owl:Restriction ;
-                                                                   owl:onProperty :containsAllergen ;
-                                                                   owl:hasValue :Peanuts_Allergen
-                                                                 ]
-                                                               ) ;
-                                            rdf:type owl:Class
-                                          ] .
+###  http://example.org/kr25/restaurant#PescatarianSuitableDish
+:PescatarianSuitableDish rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :hasIngredient ;
+                                                                      owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                          owl:complementOf :MeatIngredient
+                                                                                        ]
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:subClassOf :Dish ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty :satisfiesDiet ;
+                                           owl:hasValue :Pescatarian
+                                         ] .
 
 
 ###  http://example.org/kr25/restaurant#PetFriendlyRestaurant
@@ -564,24 +663,41 @@
 :VeganSuitableDish rdf:type owl:Class ;
                    owl:equivalentClass [ owl:intersectionOf ( :Dish
                                                               [ rdf:type owl:Restriction ;
-                                                                owl:onProperty :satisfiesDiet ;
-                                                                owl:hasValue :Vegan
+                                                                owl:onProperty :hasIngredient ;
+                                                                owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                    owl:complementOf :AnimalDerivedIngredient
+                                                                                  ]
                                                               ]
                                                             ) ;
                                          rdf:type owl:Class
-                                       ] .
+                                       ] ;
+                   rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty :satisfiesDiet ;
+                                     owl:hasValue :Vegan
+                                   ] .
 
 
 ###  http://example.org/kr25/restaurant#VegetarianSuitableDish
 :VegetarianSuitableDish rdf:type owl:Class ;
                         owl:equivalentClass [ owl:intersectionOf ( :Dish
                                                                    [ rdf:type owl:Restriction ;
-                                                                     owl:onProperty :satisfiesDiet ;
-                                                                     owl:hasValue :Vegetarian
+                                                                     owl:onProperty :hasIngredient ;
+                                                                     owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                         owl:complementOf [ rdf:type owl:Class ;
+                                                                                                            owl:unionOf ( :FishIngredient
+                                                                                                                          :MeatIngredient
+                                                                                                                          :ShellfishIngredient
+                                                                                                                        )
+                                                                                                          ]
+                                                                                       ]
                                                                    ]
                                                                  ) ;
                                               rdf:type owl:Class
-                                            ] .
+                                            ] ;
+                        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                          owl:onProperty :satisfiesDiet ;
+                                          owl:hasValue :Vegetarian
+                                        ] .
 
 
 #################################################################
@@ -636,7 +752,17 @@
 
 ###  http://example.org/kr25/restaurant#Beef_Stew
 :Beef_Stew rdf:type owl:NamedIndividual ,
-                    :Dish ;
+                    :Dish ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty :hasIngredient ;
+                      owl:allValuesFrom [ rdf:type owl:Class ;
+                                          owl:oneOf ( :Beef_Halal
+                                                      :Carrot
+                                                      :Red_Wine
+                                                      :Tomato
+                                                    )
+                                        ]
+                    ] ;
            :hasIngredient :Beef_Halal ,
                           :Carrot ,
                           :Red_Wine ,
@@ -664,7 +790,17 @@
 
 ###  http://example.org/kr25/restaurant#Carbonara
 :Carbonara rdf:type owl:NamedIndividual ,
-                    :Dish ;
+                    :Dish ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty :hasIngredient ;
+                      owl:allValuesFrom [ rdf:type owl:Class ;
+                                          owl:oneOf ( :Bacon
+                                                      :Cheese
+                                                      :Egg
+                                                      :Wheat_Flour
+                                                    )
+                                        ]
+                    ] ;
            :hasIngredient :Bacon ,
                           :Cheese ,
                           :Egg ,
@@ -706,14 +842,19 @@
 
 ###  http://example.org/kr25/restaurant#Cheese_Omelette
 :Cheese_Omelette rdf:type owl:NamedIndividual ,
-                          :Dish ;
+                          :Dish ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasIngredient ;
+                            owl:allValuesFrom [ rdf:type owl:Class ;
+                                                owl:oneOf ( :Butter
+                                                            :Cheese
+                                                            :Egg
+                                                          )
+                                              ]
+                          ] ;
                  :hasIngredient :Butter ,
                                 :Cheese ,
                                 :Egg ;
-                 :satisfiesDiet :Halal ,
-                                :Kosher ,
-                                :Pescatarian ,
-                                :Vegetarian ;
                  :gramsOfCarbs 2 ;
                  :gramsOfFat 28 ;
                  :gramsOfProtein 22 ;
@@ -738,16 +879,21 @@
 
 ###  http://example.org/kr25/restaurant#Chickpea_Curry
 :Chickpea_Curry rdf:type owl:NamedIndividual ,
-                         :Dish ;
+                         :Dish ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasIngredient ;
+                           owl:allValuesFrom [ rdf:type owl:Class ;
+                                               owl:oneOf ( :Chickpeas
+                                                           :Olive_Oil
+                                                           :Rice
+                                                           :Tomato
+                                                         )
+                                             ]
+                         ] ;
                 :hasIngredient :Chickpeas ,
                                :Olive_Oil ,
                                :Rice ,
                                :Tomato ;
-                :satisfiesDiet :Halal ,
-                               :Kosher ,
-                               :Pescatarian ,
-                               :Vegan ,
-                               :Vegetarian ;
                 :gramsOfCarbs 55 ;
                 :gramsOfFat 9 ;
                 :gramsOfProtein 14 ;
@@ -834,12 +980,21 @@
 
 ###  http://example.org/kr25/restaurant#Grilled_Chicken
 :Grilled_Chicken rdf:type owl:NamedIndividual ,
-                          :Dish ;
+                          :Dish ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasIngredient ;
+                            owl:allValuesFrom [ rdf:type owl:Class ;
+                                                owl:oneOf ( :Broccoli
+                                                            :Chicken_Halal
+                                                            :Olive_Oil
+                                                            :Rice
+                                                          )
+                                              ]
+                          ] ;
                  :hasIngredient :Broccoli ,
                                 :Chicken_Halal ,
                                 :Olive_Oil ,
                                 :Rice ;
-                 :satisfiesDiet :Halal ;
                  :gramsOfCarbs 45 ;
                  :gramsOfFat 10 ;
                  :gramsOfProtein 38 ;
@@ -848,13 +1003,19 @@
 
 ###  http://example.org/kr25/restaurant#Grilled_Salmon
 :Grilled_Salmon rdf:type owl:NamedIndividual ,
-                         :Dish ;
+                         :Dish ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasIngredient ;
+                           owl:allValuesFrom [ rdf:type owl:Class ;
+                                               owl:oneOf ( :Broccoli
+                                                           :Olive_Oil
+                                                           :Salmon
+                                                         )
+                                             ]
+                         ] ;
                 :hasIngredient :Broccoli ,
                                :Olive_Oil ,
                                :Salmon ;
-                :satisfiesDiet :Halal ,
-                               :Kosher ,
-                               :Pescatarian ;
                 :gramsOfCarbs 5 ;
                 :gramsOfFat 22 ;
                 :gramsOfProtein 34 ;
@@ -904,16 +1065,23 @@
 
 ###  http://example.org/kr25/restaurant#Honey_Walnut_Cake
 :Honey_Walnut_Cake rdf:type owl:NamedIndividual ,
-                            :Dish ;
+                            :Dish ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasIngredient ;
+                              owl:allValuesFrom [ rdf:type owl:Class ;
+                                                  owl:oneOf ( :Butter
+                                                              :Egg
+                                                              :Honey
+                                                              :Walnuts
+                                                              :Wheat_Flour
+                                                            )
+                                                ]
+                            ] ;
                    :hasIngredient :Butter ,
                                   :Egg ,
                                   :Honey ,
                                   :Walnuts ,
                                   :Wheat_Flour ;
-                   :satisfiesDiet :Halal ,
-                                  :Kosher ,
-                                  :Pescatarian ,
-                                  :Vegetarian ;
                    :gramsOfCarbs 55 ;
                    :gramsOfFat 24 ;
                    :gramsOfProtein 8 ;
@@ -959,11 +1127,19 @@
 
 ###  http://example.org/kr25/restaurant#Kosher_Chicken_Plate
 :Kosher_Chicken_Plate rdf:type owl:NamedIndividual ,
-                               :Dish ;
+                               :Dish ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasIngredient ;
+                                 owl:allValuesFrom [ rdf:type owl:Class ;
+                                                     owl:oneOf ( :Carrot
+                                                                 :Chicken_Kosher
+                                                                 :Rice
+                                                               )
+                                                   ]
+                               ] ;
                       :hasIngredient :Carrot ,
                                      :Chicken_Kosher ,
                                      :Rice ;
-                      :satisfiesDiet :Kosher ;
                       :gramsOfCarbs 40 ;
                       :gramsOfFat 9 ;
                       :gramsOfProtein 36 ;
@@ -992,11 +1168,19 @@
 
 ###  http://example.org/kr25/restaurant#Lamb_Kebab
 :Lamb_Kebab rdf:type owl:NamedIndividual ,
-                     :Dish ;
+                     :Dish ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasIngredient ;
+                       owl:allValuesFrom [ rdf:type owl:Class ;
+                                           owl:oneOf ( :Lamb_Halal
+                                                       :Tomato
+                                                       :Wheat_Flour
+                                                     )
+                                         ]
+                     ] ;
             :hasIngredient :Lamb_Halal ,
                            :Tomato ,
                            :Wheat_Flour ;
-            :satisfiesDiet :Halal ;
             :gramsOfCarbs 35 ;
             :gramsOfFat 22 ;
             :gramsOfProtein 32 ;
@@ -1005,16 +1189,21 @@
 
 ###  http://example.org/kr25/restaurant#Lentil_Soup
 :Lentil_Soup rdf:type owl:NamedIndividual ,
-                      :Dish ;
+                      :Dish ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasIngredient ;
+                        owl:allValuesFrom [ rdf:type owl:Class ;
+                                            owl:oneOf ( :Carrot
+                                                        :Lentils
+                                                        :Olive_Oil
+                                                        :Tomato
+                                                      )
+                                          ]
+                      ] ;
              :hasIngredient :Carrot ,
                             :Lentils ,
                             :Olive_Oil ,
                             :Tomato ;
-             :satisfiesDiet :Halal ,
-                            :Kosher ,
-                            :Pescatarian ,
-                            :Vegan ,
-                            :Vegetarian ;
              :gramsOfCarbs 30 ;
              :gramsOfFat 5 ;
              :gramsOfProtein 12 ;
@@ -1047,15 +1236,21 @@
 
 ###  http://example.org/kr25/restaurant#Margherita_Pizza
 :Margherita_Pizza rdf:type owl:NamedIndividual ,
-                           :Dish ;
+                           :Dish ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasIngredient ;
+                             owl:allValuesFrom [ rdf:type owl:Class ;
+                                                 owl:oneOf ( :Cheese
+                                                             :Olive_Oil
+                                                             :Tomato
+                                                             :Wheat_Flour
+                                                           )
+                                               ]
+                           ] ;
                   :hasIngredient :Cheese ,
                                  :Olive_Oil ,
                                  :Tomato ,
                                  :Wheat_Flour ;
-                  :satisfiesDiet :Halal ,
-                                 :Kosher ,
-                                 :Pescatarian ,
-                                 :Vegetarian ;
                   :gramsOfCarbs 60 ;
                   :gramsOfFat 14 ;
                   :gramsOfProtein 18 ;
@@ -1112,7 +1307,6 @@
                  :hasIngredient :Celery ,
                                 :Mussels ,
                                 :Red_Wine ;
-                 :satisfiesDiet :Pescatarian ;
                  :gramsOfCarbs 8 ;
                  :gramsOfFat 14 ;
                  :gramsOfProtein 24 ;
@@ -1148,15 +1342,19 @@
 
 ###  http://example.org/kr25/restaurant#Peanut_Noodles
 :Peanut_Noodles rdf:type owl:NamedIndividual ,
-                         :Dish ;
+                         :Dish ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasIngredient ;
+                           owl:allValuesFrom [ rdf:type owl:Class ;
+                                               owl:oneOf ( :Peanuts
+                                                           :Sesame_Seeds
+                                                           :Wheat_Flour
+                                                         )
+                                             ]
+                         ] ;
                 :hasIngredient :Peanuts ,
                                :Sesame_Seeds ,
                                :Wheat_Flour ;
-                :satisfiesDiet :Halal ,
-                               :Kosher ,
-                               :Pescatarian ,
-                               :Vegan ,
-                               :Vegetarian ;
                 :gramsOfCarbs 65 ;
                 :gramsOfFat 16 ;
                 :gramsOfProtein 14 ;
@@ -1265,8 +1463,6 @@
              :hasIngredient :Olive_Oil ,
                             :Rice ,
                             :Shrimp ;
-             :satisfiesDiet :Halal ,
-                            :Pescatarian ;
              :gramsOfCarbs 50 ;
              :gramsOfFat 10 ;
              :gramsOfProtein 28 ;
@@ -1312,17 +1508,23 @@
 
 ###  http://example.org/kr25/restaurant#Tofu_Stir_Fry
 :Tofu_Stir_Fry rdf:type owl:NamedIndividual ,
-                        :Dish ;
+                        :Dish ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasIngredient ;
+                          owl:allValuesFrom [ rdf:type owl:Class ;
+                                              owl:oneOf ( :Broccoli
+                                                          :Carrot
+                                                          :Olive_Oil
+                                                          :Sesame_Seeds
+                                                          :Tofu
+                                                        )
+                                            ]
+                        ] ;
                :hasIngredient :Broccoli ,
                               :Carrot ,
                               :Olive_Oil ,
                               :Sesame_Seeds ,
                               :Tofu ;
-               :satisfiesDiet :Halal ,
-                              :Kosher ,
-                              :Pescatarian ,
-                              :Vegan ,
-                              :Vegetarian ;
                :gramsOfCarbs 20 ;
                :gramsOfFat 12 ;
                :gramsOfProtein 18 ;
