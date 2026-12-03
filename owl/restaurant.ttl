@@ -320,6 +320,78 @@
                                            ] .
 
 
+###  http://example.org/kr25/restaurant#DishWithoutCelery
+:DishWithoutCelery rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasIngredient ;
+                                                                owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                    owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                                       owl:onProperty :hasAllergen ;
+                                                                                                       owl:hasValue :Celery_Allergen
+                                                                                                     ]
+                                                                                  ]
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:subClassOf :Dish .
+
+
+###  http://example.org/kr25/restaurant#DishWithoutGluten
+:DishWithoutGluten rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasIngredient ;
+                                                                owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                    owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                                       owl:onProperty :hasAllergen ;
+                                                                                                       owl:hasValue :Gluten_Allergen
+                                                                                                     ]
+                                                                                  ]
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:subClassOf :Dish .
+
+
+###  http://example.org/kr25/restaurant#DishWithoutMilkAllergen
+:DishWithoutMilkAllergen rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :hasIngredient ;
+                                                                      owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                          owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                                             owl:onProperty :hasAllergen ;
+                                                                                                             owl:hasValue :Milk_Allergen
+                                                                                                           ]
+                                                                                        ]
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:subClassOf :Dish .
+
+
+###  http://example.org/kr25/restaurant#DishWithoutPeanuts
+:DishWithoutPeanuts rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( :Dish
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :hasIngredient ;
+                                                                 owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                     owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                                        owl:onProperty :hasAllergen ;
+                                                                                                        owl:hasValue :Peanuts_Allergen
+                                                                                                      ]
+                                                                                   ]
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] ;
+                    rdfs:subClassOf :Dish .
+
+
 ###  http://example.org/kr25/restaurant#EggIngredient
 :EggIngredient rdf:type owl:Class ;
                owl:equivalentClass [ owl:intersectionOf ( :Ingredient
@@ -712,14 +784,22 @@
 
 ###  http://example.org/kr25/restaurant#Bacon
 :Bacon rdf:type owl:NamedIndividual ,
-                :Ingredient ;
+                :Ingredient ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :hasAllergen ;
+                  owl:allValuesFrom owl:Nothing
+                ] ;
        :ingredientCategory :Pork_Category ;
        :hasName "Bacon" .
 
 
 ###  http://example.org/kr25/restaurant#Beef
 :Beef rdf:type owl:NamedIndividual ,
-               :Ingredient ;
+               :Ingredient ,
+               [ rdf:type owl:Restriction ;
+                 owl:onProperty :hasAllergen ;
+                 owl:allValuesFrom owl:Nothing
+               ] ;
       :ingredientCategory :Beef_Category ;
       :hasName "Beef" .
 
@@ -744,7 +824,11 @@
 
 ###  http://example.org/kr25/restaurant#Beef_Halal
 :Beef_Halal rdf:type owl:NamedIndividual ,
-                     :Ingredient ;
+                     :Ingredient ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasAllergen ;
+                       owl:allValuesFrom owl:Nothing
+                     ] ;
             :ingredientCategory :Beef_Category ;
             :slaughterMethod :Halal_Slaughter ;
             :hasName "Beef (halal)" .
@@ -775,14 +859,25 @@
 
 ###  http://example.org/kr25/restaurant#Broccoli
 :Broccoli rdf:type owl:NamedIndividual ,
-                   :Ingredient ;
+                   :Ingredient ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :hasAllergen ;
+                     owl:allValuesFrom owl:Nothing
+                   ] ;
           :ingredientCategory :Plant_Category ;
           :hasName "Broccoli" .
 
 
 ###  http://example.org/kr25/restaurant#Butter
 :Butter rdf:type owl:NamedIndividual ,
-                 :Ingredient ;
+                 :Ingredient ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :hasAllergen ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :Milk_Allergen
+                                                 )
+                                     ]
+                 ] ;
         :hasAllergen :Milk_Allergen ;
         :ingredientCategory :Dairy_Category ;
         :hasName "Butter" .
@@ -813,14 +908,25 @@
 
 ###  http://example.org/kr25/restaurant#Carrot
 :Carrot rdf:type owl:NamedIndividual ,
-                 :Ingredient ;
+                 :Ingredient ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :hasAllergen ;
+                   owl:allValuesFrom owl:Nothing
+                 ] ;
         :ingredientCategory :Plant_Category ;
         :hasName "Carrot" .
 
 
 ###  http://example.org/kr25/restaurant#Celery
 :Celery rdf:type owl:NamedIndividual ,
-                 :Ingredient ;
+                 :Ingredient ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :hasAllergen ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :Celery_Allergen
+                                                 )
+                                     ]
+                 ] ;
         :hasAllergen :Celery_Allergen ;
         :ingredientCategory :Plant_Category ;
         :hasName "Celery" .
@@ -834,7 +940,14 @@
 
 ###  http://example.org/kr25/restaurant#Cheese
 :Cheese rdf:type owl:NamedIndividual ,
-                 :Ingredient ;
+                 :Ingredient ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :hasAllergen ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :Milk_Allergen
+                                                 )
+                                     ]
+                 ] ;
         :hasAllergen :Milk_Allergen ;
         :ingredientCategory :Dairy_Category ;
         :hasName "Cheese" .
@@ -863,7 +976,11 @@
 
 ###  http://example.org/kr25/restaurant#Chicken_Halal
 :Chicken_Halal rdf:type owl:NamedIndividual ,
-                        :Ingredient ;
+                        :Ingredient ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasAllergen ;
+                          owl:allValuesFrom owl:Nothing
+                        ] ;
                :ingredientCategory :Poultry_Category ;
                :slaughterMethod :Halal_Slaughter ;
                :hasName "Chicken (halal)" .
@@ -871,7 +988,11 @@
 
 ###  http://example.org/kr25/restaurant#Chicken_Kosher
 :Chicken_Kosher rdf:type owl:NamedIndividual ,
-                         :Ingredient ;
+                         :Ingredient ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasAllergen ;
+                           owl:allValuesFrom owl:Nothing
+                         ] ;
                 :ingredientCategory :Poultry_Category ;
                 :slaughterMethod :Kosher_Slaughter ;
                 :hasName "Chicken (kosher)" .
@@ -902,7 +1023,11 @@
 
 ###  http://example.org/kr25/restaurant#Chickpeas
 :Chickpeas rdf:type owl:NamedIndividual ,
-                    :Ingredient ;
+                    :Ingredient ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty :hasAllergen ;
+                      owl:allValuesFrom owl:Nothing
+                    ] ;
            :ingredientCategory :Plant_Category ;
            :hasName "Chickpeas" .
 
@@ -921,7 +1046,14 @@
 
 ###  http://example.org/kr25/restaurant#Egg
 :Egg rdf:type owl:NamedIndividual ,
-              :Ingredient ;
+              :Ingredient ,
+              [ rdf:type owl:Restriction ;
+                owl:onProperty :hasAllergen ;
+                owl:allValuesFrom [ rdf:type owl:Class ;
+                                    owl:oneOf ( :Egg_Allergen
+                                              )
+                                  ]
+              ] ;
      :hasAllergen :Egg_Allergen ;
      :ingredientCategory :Egg_Category ;
      :hasName "Egg" .
@@ -1052,7 +1184,11 @@
 
 ###  http://example.org/kr25/restaurant#Honey
 :Honey rdf:type owl:NamedIndividual ,
-                :Ingredient ;
+                :Ingredient ,
+                [ rdf:type owl:Restriction ;
+                  owl:onProperty :hasAllergen ;
+                  owl:allValuesFrom owl:Nothing
+                ] ;
        :ingredientCategory :Honey_Category ;
        :hasName "Honey" .
 
@@ -1160,7 +1296,11 @@
 
 ###  http://example.org/kr25/restaurant#Lamb_Halal
 :Lamb_Halal rdf:type owl:NamedIndividual ,
-                     :Ingredient ;
+                     :Ingredient ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasAllergen ;
+                       owl:allValuesFrom owl:Nothing
+                     ] ;
             :ingredientCategory :Lamb_Category ;
             :slaughterMethod :Halal_Slaughter ;
             :hasName "Lamb (halal)" .
@@ -1212,7 +1352,11 @@
 
 ###  http://example.org/kr25/restaurant#Lentils
 :Lentils rdf:type owl:NamedIndividual ,
-                  :Ingredient ;
+                  :Ingredient ,
+                  [ rdf:type owl:Restriction ;
+                    owl:onProperty :hasAllergen ;
+                    owl:allValuesFrom owl:Nothing
+                  ] ;
          :ingredientCategory :Plant_Category ;
          :hasName "Lentils" .
 
@@ -1259,7 +1403,14 @@
 
 ###  http://example.org/kr25/restaurant#Milk
 :Milk rdf:type owl:NamedIndividual ,
-               :Ingredient ;
+               :Ingredient ,
+               [ rdf:type owl:Restriction ;
+                 owl:onProperty :hasAllergen ;
+                 owl:allValuesFrom [ rdf:type owl:Class ;
+                                     owl:oneOf ( :Milk_Allergen
+                                               )
+                                   ]
+               ] ;
       :hasAllergen :Milk_Allergen ;
       :ingredientCategory :Dairy_Category ;
       :hasName "Milk" .
@@ -1295,7 +1446,14 @@
 
 ###  http://example.org/kr25/restaurant#Mussels
 :Mussels rdf:type owl:NamedIndividual ,
-                  :Ingredient ;
+                  :Ingredient ,
+                  [ rdf:type owl:Restriction ;
+                    owl:onProperty :hasAllergen ;
+                    owl:allValuesFrom [ rdf:type owl:Class ;
+                                        owl:oneOf ( :Molluscs_Allergen
+                                                  )
+                                      ]
+                  ] ;
          :hasAllergen :Molluscs_Allergen ;
          :ingredientCategory :Shellfish_Category ;
          :hasName "Mussels" .
@@ -1315,7 +1473,14 @@
 
 ###  http://example.org/kr25/restaurant#Mustard
 :Mustard rdf:type owl:NamedIndividual ,
-                  :Ingredient ;
+                  :Ingredient ,
+                  [ rdf:type owl:Restriction ;
+                    owl:onProperty :hasAllergen ;
+                    owl:allValuesFrom [ rdf:type owl:Class ;
+                                        owl:oneOf ( :Mustard_Allergen
+                                                  )
+                                      ]
+                  ] ;
          :hasAllergen :Mustard_Allergen ;
          :ingredientCategory :Plant_Category ;
          :hasName "Mustard" .
@@ -1335,7 +1500,11 @@
 
 ###  http://example.org/kr25/restaurant#Olive_Oil
 :Olive_Oil rdf:type owl:NamedIndividual ,
-                    :Ingredient ;
+                    :Ingredient ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty :hasAllergen ;
+                      owl:allValuesFrom owl:Nothing
+                    ] ;
            :ingredientCategory :Plant_Category ;
            :hasName "Olive oil" .
 
@@ -1363,7 +1532,14 @@
 
 ###  http://example.org/kr25/restaurant#Peanuts
 :Peanuts rdf:type owl:NamedIndividual ,
-                  :Ingredient ;
+                  :Ingredient ,
+                  [ rdf:type owl:Restriction ;
+                    owl:onProperty :hasAllergen ;
+                    owl:allValuesFrom [ rdf:type owl:Class ;
+                                        owl:oneOf ( :Peanuts_Allergen
+                                                  )
+                                      ]
+                  ] ;
          :hasAllergen :Peanuts_Allergen ;
          :ingredientCategory :Plant_Category ;
          :hasName "Peanuts" .
@@ -1389,7 +1565,11 @@
 
 ###  http://example.org/kr25/restaurant#Pork
 :Pork rdf:type owl:NamedIndividual ,
-               :Ingredient ;
+               :Ingredient ,
+               [ rdf:type owl:Restriction ;
+                 owl:onProperty :hasAllergen ;
+                 owl:allValuesFrom owl:Nothing
+               ] ;
       :ingredientCategory :Pork_Category ;
       :hasName "Pork" .
 
@@ -1408,7 +1588,14 @@
 
 ###  http://example.org/kr25/restaurant#Red_Wine
 :Red_Wine rdf:type owl:NamedIndividual ,
-                   :Ingredient ;
+                   :Ingredient ,
+                   [ rdf:type owl:Restriction ;
+                     owl:onProperty :hasAllergen ;
+                     owl:allValuesFrom [ rdf:type owl:Class ;
+                                         owl:oneOf ( :Sulphites_Allergen
+                                                   )
+                                       ]
+                   ] ;
           :hasAllergen :Sulphites_Allergen ;
           :ingredientCategory :Alcohol_Category ;
           :hasName "Red Wine" .
@@ -1416,14 +1603,25 @@
 
 ###  http://example.org/kr25/restaurant#Rice
 :Rice rdf:type owl:NamedIndividual ,
-               :Ingredient ;
+               :Ingredient ,
+               [ rdf:type owl:Restriction ;
+                 owl:onProperty :hasAllergen ;
+                 owl:allValuesFrom owl:Nothing
+               ] ;
       :ingredientCategory :Plant_Category ;
       :hasName "Rice" .
 
 
 ###  http://example.org/kr25/restaurant#Salmon
 :Salmon rdf:type owl:NamedIndividual ,
-                 :Ingredient ;
+                 :Ingredient ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :hasAllergen ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :Fish_Allergen
+                                                 )
+                                     ]
+                 ] ;
         :hasAllergen :Fish_Allergen ;
         :ingredientCategory :Fish_Category ;
         :hasName "Salmon" .
@@ -1437,7 +1635,14 @@
 
 ###  http://example.org/kr25/restaurant#Sesame_Seeds
 :Sesame_Seeds rdf:type owl:NamedIndividual ,
-                       :Ingredient ;
+                       :Ingredient ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergen ;
+                         owl:allValuesFrom [ rdf:type owl:Class ;
+                                             owl:oneOf ( :Sesame_Allergen
+                                                       )
+                                           ]
+                       ] ;
               :hasAllergen :Sesame_Allergen ;
               :ingredientCategory :Plant_Category ;
               :hasName "Sesame seeds" .
@@ -1451,7 +1656,14 @@
 
 ###  http://example.org/kr25/restaurant#Shrimp
 :Shrimp rdf:type owl:NamedIndividual ,
-                 :Ingredient ;
+                 :Ingredient ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :hasAllergen ;
+                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                       owl:oneOf ( :Crustaceans_Allergen
+                                                 )
+                                     ]
+                 ] ;
         :hasAllergen :Crustaceans_Allergen ;
         :ingredientCategory :Shellfish_Category ;
         :hasName "Shrimp" .
@@ -1500,7 +1712,14 @@
 
 ###  http://example.org/kr25/restaurant#Tofu
 :Tofu rdf:type owl:NamedIndividual ,
-               :Ingredient ;
+               :Ingredient ,
+               [ rdf:type owl:Restriction ;
+                 owl:onProperty :hasAllergen ;
+                 owl:allValuesFrom [ rdf:type owl:Class ;
+                                     owl:oneOf ( :Soy_Allergen
+                                               )
+                                   ]
+               ] ;
       :hasAllergen :Soy_Allergen ;
       :ingredientCategory :Plant_Category ;
       :hasName "Tofu" .
@@ -1533,7 +1752,11 @@
 
 ###  http://example.org/kr25/restaurant#Tomato
 :Tomato rdf:type owl:NamedIndividual ,
-                 :Ingredient ;
+                 :Ingredient ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty :hasAllergen ;
+                   owl:allValuesFrom owl:Nothing
+                 ] ;
         :ingredientCategory :Plant_Category ;
         :hasName "Tomato" .
 
@@ -1573,7 +1796,14 @@
 
 ###  http://example.org/kr25/restaurant#Walnuts
 :Walnuts rdf:type owl:NamedIndividual ,
-                  :Ingredient ;
+                  :Ingredient ,
+                  [ rdf:type owl:Restriction ;
+                    owl:onProperty :hasAllergen ;
+                    owl:allValuesFrom [ rdf:type owl:Class ;
+                                        owl:oneOf ( :Nuts_Allergen
+                                                  )
+                                      ]
+                  ] ;
          :hasAllergen :Nuts_Allergen ;
          :ingredientCategory :Plant_Category ;
          :hasName "Walnuts" .
@@ -1581,7 +1811,14 @@
 
 ###  http://example.org/kr25/restaurant#Wheat_Flour
 :Wheat_Flour rdf:type owl:NamedIndividual ,
-                      :Ingredient ;
+                      :Ingredient ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasAllergen ;
+                        owl:allValuesFrom [ rdf:type owl:Class ;
+                                            owl:oneOf ( :Gluten_Allergen
+                                                      )
+                                          ]
+                      ] ;
              :hasAllergen :Gluten_Allergen ;
              :ingredientCategory :Plant_Category ;
              :hasName "Wheat flour" .
@@ -1624,6 +1861,24 @@
                         :Peanut_Noodles
                         :Shrimp_Rice
                         :Tofu_Stir_Fry
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Celery_Allergen
+                        :Crustaceans_Allergen
+                        :Egg_Allergen
+                        :Fish_Allergen
+                        :Gluten_Allergen
+                        :Milk_Allergen
+                        :Molluscs_Allergen
+                        :Mustard_Allergen
+                        :Nuts_Allergen
+                        :Peanuts_Allergen
+                        :Sesame_Allergen
+                        :Soy_Allergen
+                        :Sulphites_Allergen
                       )
 ] .
 
