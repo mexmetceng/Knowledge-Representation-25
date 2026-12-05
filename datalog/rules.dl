@@ -1,4 +1,5 @@
-% Rules: vegetarian, vegan, allergen, halal, kosher classification.
+% Rules: vegetarian, vegan, pescatarian, halal, kosher, allergen, nutrition
+% and restaurant classification. Mirrors the defined classes in owl/restaurant.ttl.
 % "~" is stratified negation (Nemo). Every negated variable is bound first.
 
 % --- Helpers --------------------------------------------------------
@@ -12,6 +13,18 @@ contains_animal_product(?d) :- dish_category(?d, ?c), animal_category(?c).
 
 % --- Allergen -------------------------------------------------------
 dish_allergen(?d, ?a) :- dish_ingredient(?d, ?i), allergen(?i, ?a).
+allergen_kind(?a) :- allergen(?i, ?a).
+dish_contains_allergens(?d) :- dish_allergen(?d, ?a).          % OWL: DishContainingAllergens
+
+% Closed world (negation as failure): an allergen that cannot be derived is absent.
+% This holds even for dishes whose ingredient list is incomplete.
+dish_without_allergen(?d, ?a) :- is_dish(?d), allergen_kind(?a), ~dish_allergen(?d, ?a).
+
+% Three-valued status, mirroring the OWL closure axioms: absence is only
+% concluded for dishes whose ingredient list is recorded as complete.
+allergen_status(?d, ?a, present) :- dish_allergen(?d, ?a).
+allergen_status(?d, ?a, absent)  :- dish_without_allergen(?d, ?a), complete_ingredients(?d).
+allergen_status(?d, ?a, unknown) :- dish_without_allergen(?d, ?a), ~complete_ingredients(?d).
 
 % --- Vegetarian / vegan ---------------------------------------------
 not_vegetarian(?d) :- contains_meat(?d).
@@ -20,6 +33,12 @@ vegetarian(?d) :- is_dish(?d), ~not_vegetarian(?d).
 
 not_vegan(?d) :- contains_animal_product(?d).
 vegan(?d) :- is_dish(?d), ~not_vegan(?d).
+
+only_plant_ingredients(?d) :- vegan(?d).                       % OWL: OnlyPlantIngredientsDish
+
+% --- Pescatarian ----------------------------------------------------
+% No meat; fish, shellfish, dairy, egg and honey are allowed.
+pescatarian(?d) :- is_dish(?d), ~contains_meat(?d).
 
 % --- Halal ----------------------------------------------------------
 % Meat must have halal slaughter. No pork. No alcohol.
@@ -37,3 +56,22 @@ not_kosher(?d) :- dish_category(?d, pork).
 not_kosher(?d) :- dish_category(?d, shellfish).
 not_kosher(?d) :- contains_meat(?d), dish_category(?d, dairy).
 kosher(?d) :- is_dish(?d), ~not_kosher(?d).
+
+% --- Diet relation (OWL: satisfiesDiet) -----------------------------
+satisfies_diet(?d, vegetarian)  :- vegetarian(?d).
+satisfies_diet(?d, vegan)       :- vegan(?d).
+satisfies_diet(?d, pescatarian) :- pescatarian(?d).
+satisfies_diet(?d, halal)       :- halal(?d).
+satisfies_diet(?d, kosher)      :- kosher(?d).
+
+% --- Nutrition ------------------------------------------------------
+high_protein(?d) :- dish(?d, ?n, ?p, ?c, ?f), ?p >= 30.        % OWL: HighProteinDish
+low_carb(?d)     :- dish(?d, ?n, ?p, ?c, ?f), ?c <= 10.        % OWL: LowCarbDish
+
+% --- Restaurants ----------------------------------------------------
+public_restaurant(?r) :- public_access(?r, true).               % OWL: PublicRestaurant
+pet_friendly(?r)      :- pets_allowed(?r, true).                % OWL: PetFriendlyRestaurant
+serves_vegan_dish(?r)        :- serves(?r, ?d), vegan(?d).         % OWL: RestaurantServingVeganDish
+serves_high_protein_dish(?r) :- serves(?r, ?d), high_protein(?d).  % OWL: RestaurantServingHighProteinDish
+% At least two distinct dishes (OWL: RestaurantWithMultipleDishes, min cardinality 2).
+multiple_dishes(?r) :- serves(?r, ?d1), serves(?r, ?d2), ?d1 != ?d2.

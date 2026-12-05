@@ -228,3 +228,20 @@ seafood_category(shellfish).
 price_rank(cheap, 1).
 price_rank(medium, 2).
 price_rank(expensive, 3).
+
+% complete_ingredients(Dish): the recorded ingredient list is complete.
+% Same dishes that get closure axioms in OWL. Beef Burger, Mussels in Wine and
+% Shrimp Rice are deliberately left out (incomplete; see restored-facts.dl).
+complete_ingredients(d_lentil_soup).
+complete_ingredients(d_chickpea_curry).
+complete_ingredients(d_tofu_stir_fry).
+complete_ingredients(d_peanut_noodles).
+complete_ingredients(d_margherita_pizza).
+complete_ingredients(d_cheese_omelette).
+complete_ingredients(d_honey_walnut_cake).
+complete_ingredients(d_grilled_chicken).
+complete_ingredients(d_kosher_chicken_plate).
+complete_ingredients(d_lamb_kebab).
+complete_ingredients(d_carbonara).
+complete_ingredients(d_beef_stew).
+complete_ingredients(d_grilled_salmon).
