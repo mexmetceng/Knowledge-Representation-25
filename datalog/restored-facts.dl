@@ -1,7 +1,7 @@
 % Restored dataset (report §1.3): the ingredient links deliberately omitted
 % from the shared data. Add this file to the run to compare answers:
 %   cat facts.dl restored-facts.dl rules.dl queries.dl > restored.rls
-% competency-tests.dl expects the incomplete dataset, so CQ7a fails with this file.
+% competency-tests.dl expects the incomplete dataset, so CQ13 fails with this file.
 
 dish_ingredient(d_beef_burger, i_wheat_flour).   % gluten
 dish_ingredient(d_mussels_wine, i_butter).       % milk

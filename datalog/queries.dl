@@ -1,77 +1,82 @@
-% Queries: one per competency question in the report (§1.2), labelled 1a ... 7a.
+% Queries: one per competency question in the report, labelled CQ1 ... CQ13.
 % A yes/no question gives "yes" when its predicate has a result, and "no" when it is empty.
 
-% --- 1. Access ------------------------------------------------------
-% CQ1a: Which restaurants can a visitor who is not staying at the hotel access?
-cq1a(?r) :- public_restaurant(?r).
+% --- Access ---------------------------------------------------------
+% CQ1: Which restaurants can a visitor who is not staying at the hotel access?
+cq1(?r) :- public_restaurant(?r).
 
-% --- 2. Dietary -----------------------------------------------------
-% CQ2a: Which restaurants serve at least one vegetarian dish?
-cq2a(?r) :- serves(?r, ?d), vegetarian(?d).
+% --- Dietary --------------------------------------------------------
+% CQ2: Which restaurants serve at least one vegetarian dish?
+cq2(?r) :- serves(?r, ?d), vegetarian(?d).
 
-% CQ2b: Which restaurants serve at least one vegan dish?
-cq2b(?r) :- serves_vegan_dish(?r).
+% CQ3: Which restaurants serve at least one vegan dish?
+cq3(?r) :- serves_vegan_dish(?r).
 
-% CQ2c: Which dishes are vegetarian but not vegan?
+% CQ4: Which dishes are vegetarian but not vegan?
 % Uses the positive not_vegan (an animal ingredient is recorded), not ~vegan.
-cq2c(?d) :- vegetarian(?d), not_vegan(?d).
+cq4(?d) :- vegetarian(?d), not_vegan(?d).
 
-% CQ2d: Which restaurants serve at least one halal dish?
-cq2d(?r) :- serves(?r, ?d), halal(?d).
+% CQ5: Which restaurants serve at least one dish satisfying the halal
+% requirements defined in our model?
+cq5(?r) :- serves(?r, ?d), halal(?d).
 
-% CQ2e: Which dishes served by Grand Dining Room are kosher?
-cq2e(?d) :- serves(r_grand_dining, ?d), kosher(?d).
+% CQ6: Which dishes served by Grand Dining Room satisfy the kosher
+% requirements defined in our model?
+cq6(?d) :- serves(r_grand_dining, ?d), kosher(?d).
 
-% --- 3. Allergens ---------------------------------------------------
-% CQ3a: Does Peanut Noodles contain the peanut allergen through its ingredients?
-cq3a(d_peanut_noodles) :- dish_allergen(d_peanut_noodles, peanuts).
+% --- Allergens ------------------------------------------------------
+% CQ7: Can the knowledge base establish that Peanut Noodles contains the
+% peanut allergen through its ingredients?
+cq7(d_peanut_noodles) :- dish_allergen(d_peanut_noodles, peanuts).
 
-% CQ3b: Which restaurants serve at least one dish with no peanut allergen?
-cq3b(?r) :- serves(?r, ?d), dish_without_allergen(?d, peanuts).
+% CQ8: Which restaurants serve at least one dish that the knowledge base
+% classifies as containing no peanut allergen?
+cq8(?r) :- serves(?r, ?d), dish_without_allergen(?d, peanuts).
 
-% --- 4. Combined requirements ---------------------------------------
-% CQ4a: Which public restaurants serve a dish that is both vegan and peanut-free?
-cq4a(?r) :- public_restaurant(?r), serves(?r, ?d), vegan(?d), dish_without_allergen(?d, peanuts).
+% --- Combined requirements ------------------------------------------
+% CQ9: Which restaurants accessible to a visitor who is not staying at the hotel
+% serve at least one dish satisfying both a vegan diet and a peanut allergy restriction?
+cq9(?r) :- public_restaurant(?r), serves(?r, ?d), vegan(?d), dish_without_allergen(?d, peanuts).
 
-% CQ4b: Which guest-only restaurants serve Indian food that is safe for lactose
-% intolerance (no milk allergen)?
-cq4b(?r) :- public_access(?r, false), restaurant(?r, ?n, ?t, indian),
+% CQ10: Which restaurants that serve only to related hotels residents serve
+% Indian food while satisfying lactose intolerance constraint (no milk allergen)?
+cq10(?r) :- public_access(?r, false), restaurant(?r, ?n, ?t, indian),
             serves(?r, ?d), dish_without_allergen(?d, milk).
 
-% --- 5. Price category ----------------------------------------------
-% CQ5a: Which restaurants serve at least one vegan dish in the cheap category?
-cq5a(?r) :- menu(?r, ?d, cheap), vegan(?d).
+% --- Price category -------------------------------------------------
+% CQ11: Which restaurants serve at least one vegan dish in the cheap price category?
+cq11(?r) :- menu(?r, ?d, cheap), vegan(?d).
 
-% --- 6. Nutrition ---------------------------------------------------
-% CQ6a: Which dishes contain at least 30 grams of protein per serving?
-cq6a(?d) :- high_protein(?d).
+% --- Nutrition ------------------------------------------------------
+% CQ12: Which dishes contain at least 30 grams of protein per serving?
+cq12(?d) :- high_protein(?d).
 
-% --- 7. Incomplete information --------------------------------------
-% CQ7a: Given the incomplete ingredient list of Mussels in Wine, can the
-% knowledge base determine that it contains no milk allergen?
+% --- Incomplete information -----------------------------------------
+% CQ13: Given the incomplete ingredient list recorded for Mussels in Wine, can
+% the knowledge base determine whether the dish contains no milk allergen?
 % Plain negation as failure: "yes" whenever milk cannot be derived.
-cq7a_closed_world(d_mussels_wine) :- dish_without_allergen(d_mussels_wine, milk).
+cq13_closed_world(d_mussels_wine) :- dish_without_allergen(d_mussels_wine, milk).
 % With completeness facts (like OWL closure axioms): present, absent or unknown.
-cq7a(?status) :- allergen_status(d_mussels_wine, milk, ?status).
+cq13(?status) :- allergen_status(d_mussels_wine, milk, ?status).
 
-% Report Table 3: the three dishes with deliberately incomplete ingredient lists.
+% The three dishes with deliberately incomplete ingredient lists.
 incomplete_case(d_beef_burger, gluten).
 incomplete_case(d_mussels_wine, milk).
 incomplete_case(d_shrimp_rice, celery).
 incomplete_info(?d, ?a, ?status) :- incomplete_case(?d, ?a), allergen_status(?d, ?a, ?status).
 
-@output cq1a.
-@output cq2a.
-@output cq2b.
-@output cq2c.
-@output cq2d.
-@output cq2e.
-@output cq3a.
-@output cq3b.
-@output cq4a.
-@output cq4b.
-@output cq5a.
-@output cq6a.
-@output cq7a_closed_world.
-@output cq7a.
+@output cq1.
+@output cq2.
+@output cq3.
+@output cq4.
+@output cq5.
+@output cq6.
+@output cq7.
+@output cq8.
+@output cq9.
+@output cq10.
+@output cq11.
+@output cq12.
+@output cq13_closed_world.
+@output cq13.
 @output incomplete_info.

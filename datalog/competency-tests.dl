@@ -1,103 +1,103 @@
-% Expected answers from the report (Table 2) for the incomplete dataset
+% Expected answers from the report for the incomplete dataset
 % (run without restored-facts.dl). Compare both directions to detect
 % missing and unexpected answers.
 
-test_case("CQ1a").
-expected_cq1a(r_harbour_grill).
-expected_cq1a(r_kebab_corner).
-expected_cq1a(r_lobby_cafe).
-expected_cq1a(r_spice_garden).
-expected_cq1a(r_trattoria_roma).
-test_failure("CQ1a") :- expected_cq1a(?value1), ~cq1a(?value1).
-test_failure("CQ1a") :- cq1a(?value1), ~expected_cq1a(?value1).
+test_case("CQ1").
+expected_cq1(r_harbour_grill).
+expected_cq1(r_kebab_corner).
+expected_cq1(r_lobby_cafe).
+expected_cq1(r_spice_garden).
+expected_cq1(r_trattoria_roma).
+test_failure("CQ1") :- expected_cq1(?value1), ~cq1(?value1).
+test_failure("CQ1") :- cq1(?value1), ~expected_cq1(?value1).
 
-test_case("CQ2a").
-expected_cq2a(r_kebab_corner).
-expected_cq2a(r_lobby_cafe).
-expected_cq2a(r_morning_buffet).
-expected_cq2a(r_spice_garden).
-expected_cq2a(r_trattoria_roma).
-test_failure("CQ2a") :- expected_cq2a(?value1), ~cq2a(?value1).
-test_failure("CQ2a") :- cq2a(?value1), ~expected_cq2a(?value1).
+test_case("CQ2").
+expected_cq2(r_kebab_corner).
+expected_cq2(r_lobby_cafe).
+expected_cq2(r_morning_buffet).
+expected_cq2(r_spice_garden).
+expected_cq2(r_trattoria_roma).
+test_failure("CQ2") :- expected_cq2(?value1), ~cq2(?value1).
+test_failure("CQ2") :- cq2(?value1), ~expected_cq2(?value1).
 
-test_case("CQ2b").
-expected_cq2b(r_kebab_corner).
-expected_cq2b(r_morning_buffet).
-expected_cq2b(r_spice_garden).
-test_failure("CQ2b") :- expected_cq2b(?value1), ~cq2b(?value1).
-test_failure("CQ2b") :- cq2b(?value1), ~expected_cq2b(?value1).
+test_case("CQ3").
+expected_cq3(r_kebab_corner).
+expected_cq3(r_morning_buffet).
+expected_cq3(r_spice_garden).
+test_failure("CQ3") :- expected_cq3(?value1), ~cq3(?value1).
+test_failure("CQ3") :- cq3(?value1), ~expected_cq3(?value1).
 
-test_case("CQ2c").
-expected_cq2c(d_cheese_omelette).
-expected_cq2c(d_honey_walnut_cake).
-expected_cq2c(d_margherita_pizza).
-test_failure("CQ2c") :- expected_cq2c(?value1), ~cq2c(?value1).
-test_failure("CQ2c") :- cq2c(?value1), ~expected_cq2c(?value1).
+test_case("CQ4").
+expected_cq4(d_cheese_omelette).
+expected_cq4(d_honey_walnut_cake).
+expected_cq4(d_margherita_pizza).
+test_failure("CQ4") :- expected_cq4(?value1), ~cq4(?value1).
+test_failure("CQ4") :- cq4(?value1), ~expected_cq4(?value1).
 
-test_case("CQ2d").
-expected_cq2d(r_grand_dining).
-expected_cq2d(r_harbour_grill).
-expected_cq2d(r_kebab_corner).
-expected_cq2d(r_lobby_cafe).
-expected_cq2d(r_morning_buffet).
-expected_cq2d(r_spice_garden).
-expected_cq2d(r_trattoria_roma).
-test_failure("CQ2d") :- expected_cq2d(?value1), ~cq2d(?value1).
-test_failure("CQ2d") :- cq2d(?value1), ~expected_cq2d(?value1).
+test_case("CQ5").
+expected_cq5(r_grand_dining).
+expected_cq5(r_harbour_grill).
+expected_cq5(r_kebab_corner).
+expected_cq5(r_lobby_cafe).
+expected_cq5(r_morning_buffet).
+expected_cq5(r_spice_garden).
+expected_cq5(r_trattoria_roma).
+test_failure("CQ5") :- expected_cq5(?value1), ~cq5(?value1).
+test_failure("CQ5") :- cq5(?value1), ~expected_cq5(?value1).
 
-test_case("CQ2e").
-expected_cq2e(d_kosher_chicken_plate).
-test_failure("CQ2e") :- expected_cq2e(?value1), ~cq2e(?value1).
-test_failure("CQ2e") :- cq2e(?value1), ~expected_cq2e(?value1).
+test_case("CQ6").
+expected_cq6(d_kosher_chicken_plate).
+test_failure("CQ6") :- expected_cq6(?value1), ~cq6(?value1).
+test_failure("CQ6") :- cq6(?value1), ~expected_cq6(?value1).
 
-test_case("CQ3a").
-expected_cq3a(d_peanut_noodles).
-test_failure("CQ3a") :- expected_cq3a(?value1), ~cq3a(?value1).
-test_failure("CQ3a") :- cq3a(?value1), ~expected_cq3a(?value1).
+test_case("CQ7").
+expected_cq7(d_peanut_noodles).
+test_failure("CQ7") :- expected_cq7(?value1), ~cq7(?value1).
+test_failure("CQ7") :- cq7(?value1), ~expected_cq7(?value1).
 
-test_case("CQ3b").
-expected_cq3b(r_grand_dining).
-expected_cq3b(r_harbour_grill).
-expected_cq3b(r_kebab_corner).
-expected_cq3b(r_lobby_cafe).
-expected_cq3b(r_morning_buffet).
-expected_cq3b(r_spice_garden).
-expected_cq3b(r_trattoria_roma).
-test_failure("CQ3b") :- expected_cq3b(?value1), ~cq3b(?value1).
-test_failure("CQ3b") :- cq3b(?value1), ~expected_cq3b(?value1).
+test_case("CQ8").
+expected_cq8(r_grand_dining).
+expected_cq8(r_harbour_grill).
+expected_cq8(r_kebab_corner).
+expected_cq8(r_lobby_cafe).
+expected_cq8(r_morning_buffet).
+expected_cq8(r_spice_garden).
+expected_cq8(r_trattoria_roma).
+test_failure("CQ8") :- expected_cq8(?value1), ~cq8(?value1).
+test_failure("CQ8") :- cq8(?value1), ~expected_cq8(?value1).
 
-test_case("CQ4a").
-expected_cq4a(r_kebab_corner).
-expected_cq4a(r_spice_garden).
-test_failure("CQ4a") :- expected_cq4a(?value1), ~cq4a(?value1).
-test_failure("CQ4a") :- cq4a(?value1), ~expected_cq4a(?value1).
+test_case("CQ9").
+expected_cq9(r_kebab_corner).
+expected_cq9(r_spice_garden).
+test_failure("CQ9") :- expected_cq9(?value1), ~cq9(?value1).
+test_failure("CQ9") :- cq9(?value1), ~expected_cq9(?value1).
 
-test_case("CQ4b").
-% Both guest-only restaurants serve international food, so CQ4b is empty.
-test_failure("CQ4b") :- cq4b(?value1).
+test_case("CQ10").
+% Both guest-only restaurants serve international food, so CQ10 is empty.
+test_failure("CQ10") :- cq10(?value1).
 
-test_case("CQ5a").
-expected_cq5a(r_kebab_corner).
-expected_cq5a(r_morning_buffet).
-expected_cq5a(r_spice_garden).
-test_failure("CQ5a") :- expected_cq5a(?value1), ~cq5a(?value1).
-test_failure("CQ5a") :- cq5a(?value1), ~expected_cq5a(?value1).
+test_case("CQ11").
+expected_cq11(r_kebab_corner).
+expected_cq11(r_morning_buffet).
+expected_cq11(r_spice_garden).
+test_failure("CQ11") :- expected_cq11(?value1), ~cq11(?value1).
+test_failure("CQ11") :- cq11(?value1), ~expected_cq11(?value1).
 
-test_case("CQ6a").
-expected_cq6a(d_beef_burger).
-expected_cq6a(d_beef_stew).
-expected_cq6a(d_grilled_chicken).
-expected_cq6a(d_grilled_salmon).
-expected_cq6a(d_kosher_chicken_plate).
-expected_cq6a(d_lamb_kebab).
-test_failure("CQ6a") :- expected_cq6a(?value1), ~cq6a(?value1).
-test_failure("CQ6a") :- cq6a(?value1), ~expected_cq6a(?value1).
+test_case("CQ12").
+expected_cq12(d_beef_burger).
+expected_cq12(d_beef_stew).
+expected_cq12(d_grilled_chicken).
+expected_cq12(d_grilled_salmon).
+expected_cq12(d_kosher_chicken_plate).
+expected_cq12(d_lamb_kebab).
+test_failure("CQ12") :- expected_cq12(?value1), ~cq12(?value1).
+test_failure("CQ12") :- cq12(?value1), ~expected_cq12(?value1).
 
-test_case("CQ7a").
+test_case("CQ13").
 % Milk is not recorded for Mussels in Wine and its ingredient list is incomplete.
-expected_cq7a(unknown).
-test_failure("CQ7a") :- expected_cq7a(?value1), ~cq7a(?value1).
-test_failure("CQ7a") :- cq7a(?value1), ~expected_cq7a(?value1).
+expected_cq13(unknown).
+test_failure("CQ13") :- expected_cq13(?value1), ~cq13(?value1).
+test_failure("CQ13") :- cq13(?value1), ~expected_cq13(?value1).
 
 competency_test_result(?question, "PASS") :-
     test_case(?question), ~test_failure(?question).
